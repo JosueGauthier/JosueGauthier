@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ site.Language.Lang }}" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>{{ .Site.Title }}{{ $url := urls.Parse .Page.Permalink }}{{ $url.Path }}</title>
-    {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+    {{ with .Description | default .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="all,follow">
     <meta name="googlebot" content="index,follow,snippet,archive">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Apply the saved (or system) theme before the page paints, to avoid a flash -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
 
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/terminal-0.7.2.min.css" | absURL }}">
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | absURL }}">
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | absURL }}">
-    <script src="https://kit.fontawesome.com/ce77d3b797.js" crossorigin="anonymous"></script>
 
-    
     {{- partial "favicon.html" . -}}
+    {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{ end }}
     {{ with .OutputFormats.Get "RSS" }}
       {{ printf `<link href="%s" rel="%s" type="%s" title="%s" />` .Permalink .Rel .MediaType.Type $.Site.Title | safeHTML }}
     {{ end }}
@@ -29,59 +43,69 @@
 
     <div class="container">
         <div class="terminal-nav">
-          
 
             <header class="terminal-logo">
               <div class="logo terminal-prompt">
-
-                {{ $url := replace .Permalink ( printf "%s" .Site.BaseURL) "" }}
-                {{ $.Scratch.Add "path" .Site.BaseURL }}
-                <a href="{{ .Site.BaseURL }}" class="no-style {{ with .Site.Params.TitleCutting }}site-name{{ end }}">{{
+                {{ $home := site.Home.Permalink }}
+                {{ $url := replace .Permalink $home "" }}
+                {{ $.Scratch.Set "path" $home }}
+                <a href="{{ $home }}" class="no-style {{ with .Site.Params.TitleCutting }}site-name{{ end }}">{{
                   .Site.Title}}</a>:~#
                 {{ range $index, $element := split $url "/" }}{{ $.Scratch.Add "path" $element }}{{ if ne $element "" }}
-                <a href='{{ $.Scratch.Get "path" | absURL }}'>{{ . }}</a>/{{ $.Scratch.Add "path" "/" }}{{ end }}{{ end }}
+                <a href='{{ $.Scratch.Get "path" }}'>{{ . }}</a>/{{ $.Scratch.Add "path" "/" }}{{ end }}{{ end }}
               </div>
-              
             </header>
+
             <nav class="terminal-menu">
               <ul vocab="https://schema.org/" typeof="BreadcrumbList">
                 {{ range .Site.Params.navlinks }}
-                <li><a href="{{ absURL .url }}" typeof="ListItem">{{ .name }}</a></li>
+                <li><a href="{{ absLangURL .url }}" typeof="ListItem">{{ .name }}</a></li>
                 {{ end }}
               </ul>
             </nav>
-          
 
           <div class="header-icons-container">
-          
-            <a href="" class="icon-link contact" aria-label="Email"><i class="social-icons fa-solid fa-envelope fa-lg"></i></a>
-            <a href="https://github.com/JosueGauthier" class="icon-link" aria-label="GitHub"><i
-                class="social-icons fa-brands fa-github fa-lg"></i></a>
-            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link" aria-label="LinkedIn"><i
-                class="social-icons fa-brands fa-linkedin fa-lg"></i></a>
-            <a href="{{ "about/" | absURL }}" class="icon-link social-icons">CV</a>
-          
-          
+            <a href="" class="icon-link social-icons contact" aria-label="{{ T "email" }}">{{ partial "icon.html" "envelope" }}</a>
+            <a href="https://github.com/JosueGauthier" class="icon-link social-icons" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>
+            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link social-icons" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+            <a href="{{ "about/" | absLangURL }}" class="icon-link social-icons">{{ T "cv" }}</a>
+
+            {{- $alternates := .Translations }}
+            {{- if not $alternates }}{{ $alternates = site.Home.Translations }}{{ end }}
+            {{- range $alternates }}
+            <a href="{{ .RelPermalink }}" class="icon-link social-icons lang-switch" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"
+               title="{{ T "switchLanguage" }}">{{ upper .Language.Lang }}</a>
+            {{- end }}
+
+            <button type="button" class="theme-toggle social-icons" aria-label="{{ T "toggleTheme" }}" title="{{ T "toggleTheme" }}">
+              <span class="theme-icon-light">{{ partial "icon.html" "sun" }}</span>
+              <span class="theme-icon-dark">{{ partial "icon.html" "moon" }}</span>
+            </button>
           </div>
 
         </div>
-
-            
     </div>
 
     <div class="container {{ .Site.Params.animateStyle }}" >
         {{ block "main" . }}
         {{ end }}
-        
-        {{ partial "footer.html" . }}
 
-           
+        {{ partial "footer.html" . }}
     </div>
 
     <script>
       const encEmail = "am9zdWUuZ2F1dGhpZXIuMTRAZ21haWwuY29t";
       document.querySelectorAll(".contact").forEach(link => {
         link.setAttribute("href", "mailto:" + atob(encEmail));
+      });
+
+      document.querySelectorAll(".theme-toggle").forEach(button => {
+        button.addEventListener("click", () => {
+          const root = document.documentElement;
+          const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        });
       });
     </script>
   </body>

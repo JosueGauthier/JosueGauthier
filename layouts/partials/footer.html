@@ -1,24 +1,11 @@
-
-
-
 <div class="footer">
 
-    <div>
-
-        Powered by <a href="https://gohugo.io/">Hugo</a> with a custom
-        <a href="https://github.com/mrmierzejewski/hugo-theme-console/">Console Theme</a>.
-
-    </div>
+    <div>{{ T "poweredBy" | safeHTML }}</div>
 
     <div class="social-icons-container">
-
-        <a href="" class="icon-link contact" aria-label="Email"><i class="social-icons fa-solid fa-envelope fa-lg"></i></a>
-        <a href="https://github.com/JosueGauthier" class="icon-link" aria-label="GitHub"><i class="social-icons fa-brands fa-github fa-lg"></i></a>
-        <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link" aria-label="LinkedIn"><i class="social-icons fa-brands fa-linkedin fa-lg"></i></a>
-
-
+        <a href="" class="icon-link social-icons contact" aria-label="{{ T "email" }}">{{ partial "icon.html" "envelope" }}</a>
+        <a href="https://github.com/JosueGauthier" class="icon-link social-icons" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>
+        <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link social-icons" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
     </div>
-    
+
 </div>
-
-

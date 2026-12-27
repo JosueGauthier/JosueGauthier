@@ -775,3 +775,84 @@ img[alt=BorgiaLogo] {
         margin-right: 14px;
     }
 }
+
+/* ---------- Inline SVG icons (replace Font Awesome) ---------- */
+.icon {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.2em;
+    display: inline-block;
+}
+
+.social-icons {
+    color: var(--icon-color, #e8eff2);
+}
+
+/* ---------- Language switch and theme toggle ---------- */
+.lang-switch {
+    font-size: 0.9em;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 10px;
+    cursor: pointer;
+    line-height: 1;
+    font: inherit;
+}
+
+.theme-toggle:hover {
+    color: var(--primary-color);
+}
+
+.theme-toggle:focus-visible {
+    outline: 1px dashed var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Show the sun in dark mode (click = go light), the moon in light mode */
+.theme-icon-dark { display: none; }
+[data-theme="light"] .theme-icon-light { display: none; }
+[data-theme="light"] .theme-icon-dark { display: inline; }
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+    background: linear-gradient(to bottom, #ffffff, #fbf9ff, #f6f1ff, #f1eaff);
+    --global-font-color: #1b1530;
+    --font-color: #1b1530;
+    --invert-font-color: #ffffff;
+    --secondary-color: #6b6578;
+    --icon-color: #2a2340;
+    --mask-color: #fdfcff;
+    --cursor-dot: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'8\' height=\'8\' viewBox=\'0 0 8 8\'%3E%3Ccircle cx=\'4\' cy=\'4\' r=\'3\' fill=\'%231b1530\'/%3E%3C/svg%3E');
+}
+
+[data-theme="light"] body {
+    color: var(--font-color);
+    cursor: var(--cursor-dot) 4 4, auto;
+}
+
+[data-theme="light"] a:hover,
+[data-theme="light"] a::selection {
+    -webkit-text-fill-color: var(--font-color);
+}
+
+[data-theme="light"] body::-webkit-scrollbar-thumb {
+    background-color: #1b1530;
+}
+
+[data-theme="light"] .tagcloud--item {
+    color: #1b1530;
+}
+
+[data-theme="light"] .tagcloudmask {
+    background-color: var(--mask-color);
+}
+
+[data-theme="light"] .trailer {
+    background: #1b1530;
+    mix-blend-mode: normal;
+    opacity: 0.6;
+}

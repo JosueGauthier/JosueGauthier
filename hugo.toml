@@ -1,12 +1,30 @@
 baseURL = 'https://josuegauthier.github.io/JosueGauthier/'
-languageCode = 'en-us'
 title = 'josuegauthier'
 theme = "hugo-theme-console"
 
-[params]
-  description = "Josué Gauthier, R&D engineer in embedded software and electronics for laser and lidar systems: projects, photos and CV."
-  navlinks = [
-    { name = "projects/", url = "projects/" },
-    { name = "photos/", url = "photos/" },
-    { name = "about/", url = "about/" },
-  ]
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[languages.en]
+  languageCode = "en-us"
+  languageName = "English"
+  weight = 1
+  [languages.en.params]
+    description = "Josué Gauthier, R&D engineer in embedded software and electronics for laser and lidar systems: projects, photos and CV."
+    navlinks = [
+      { name = "projects/", url = "projects/" },
+      { name = "photos/", url = "photos/" },
+      { name = "about/", url = "about/" },
+    ]
+
+[languages.fr]
+  languageCode = "fr-fr"
+  languageName = "Français"
+  weight = 2
+  [languages.fr.params]
+    description = "Josué Gauthier, ingénieur R&D en logiciel et électronique embarqués pour les systèmes laser et lidar : projets, photos et CV."
+    navlinks = [
+      { name = "projets/", url = "projects/" },
+      { name = "photos/", url = "photos/" },
+      { name = "à-propos/", url = "about/" },
+    ]

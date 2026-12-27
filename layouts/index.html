@@ -4,19 +4,15 @@
     <div class="welcome-image-container"></div>
 
     <div class="welcome-text-container">
-        <h1>Welcome to my website!</h1>
+        <h1>{{ T "welcome" }}</h1>
 
-        <p>Hello, I'm <a href="{{ "about/" | absURL }}">Josué Gauthier</a>, an R&amp;D engineer in embedded software and electronics
-            for laser and lidar systems at <a href="https://www.onera.fr/en">ONERA</a>.
-            On this website, you'll find my projects and latest accomplishments, mostly from my
-            <a href="https://github.com/JosueGauthier">Github</a>.
-        </p>
+        <p>{{ printf (T "intro") ("about/" | absLangURL) | safeHTML }}</p>
 
-        <p>If you have any questions or a project in mind, feel free to <a class="contact" href="">contact me!</a></p>
+        <p>{{ T "contact" | safeHTML }}</p>
     </div>
 </div>
 
-<h1><a href="{{ "about/#skills" | absURL }}">My Skills</a></h1>
+<h1><a href="{{ "about/#skills" | absLangURL }}">{{ T "skills" }}</a></h1>
 
 <div class="tagcloud-container">
     <div class="tagclouddiv orb"></div>
@@ -26,9 +22,10 @@
 
 <br />
 
-{{ range slice "projects" "photos" }}
-{{ with site.GetPage . }}
-<h1><a href="{{ .RelPermalink }}">Latest {{ lower .Title }}</a></h1>
+{{ range slice (slice "projects" "latestProjects") (slice "photos" "latestPhotos") }}
+{{ $label := T (index . 1) }}
+{{ with site.GetPage (index . 0) }}
+<h1><a href="{{ .RelPermalink }}">{{ $label }}</a></h1>
 
 <div class="image-grid">
     {{ range first 3 (sort .Pages "Date" "desc") }}
