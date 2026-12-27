@@ -7,7 +7,7 @@ defaultContentLanguageInSubdir = false
 
 [params]
   # GoatCounter site code: https://<code>.goatcounter.com
-  goatcounter = "josuegauthier"
+  goatcounter = "gum12"
 
 [languages.en]
   languageCode = "en-us"
