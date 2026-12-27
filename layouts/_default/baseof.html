@@ -65,15 +65,16 @@
             </nav>
 
           <div class="header-icons-container">
-            <a href="" class="icon-link social-icons contact" aria-label="{{ T "email" }}">{{ partial "icon.html" "envelope" }}</a>
-            <a href="https://github.com/JosueGauthier" class="icon-link social-icons" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>
-            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link social-icons" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
-            <a href="{{ "about/" | absLangURL }}" class="icon-link social-icons">{{ T "cv" }}</a>
+            <a href="" class="icon-link social-icons contact" aria-label="{{ T "email" }}" data-goatcounter-click="email-header" data-goatcounter-title="Email (header)">{{ partial "icon.html" "envelope" }}</a>
+            <a href="https://github.com/JosueGauthier" class="icon-link social-icons" aria-label="GitHub" data-goatcounter-click="github-header" data-goatcounter-title="GitHub (header)">{{ partial "icon.html" "github" }}</a>
+            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link social-icons" aria-label="LinkedIn" data-goatcounter-click="linkedin-header" data-goatcounter-title="LinkedIn (header)">{{ partial "icon.html" "linkedin" }}</a>
+            <a href="{{ "about/" | absLangURL }}" class="icon-link social-icons" data-goatcounter-click="cv-header" data-goatcounter-title="CV (header)">{{ T "cv" }}</a>
 
             {{- $alternates := .Translations }}
             {{- if not $alternates }}{{ $alternates = site.Home.Translations }}{{ end }}
             {{- range $alternates }}
             <a href="{{ .RelPermalink }}" class="icon-link social-icons lang-switch" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"
+               data-goatcounter-click="lang-{{ .Language.Lang }}" data-goatcounter-title="Switch language to {{ upper .Language.Lang }}"
                title="{{ T "switchLanguage" }}">{{ upper .Language.Lang }}</a>
             {{- end }}
 
@@ -105,6 +106,10 @@
           const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
           root.setAttribute("data-theme", next);
           try { localStorage.setItem("theme", next); } catch (e) {}
+          // GoatCounter event (only loaded on the live site)
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: "theme-" + next, title: "Theme: " + next, event: true });
+          }
         });
       });
     </script>

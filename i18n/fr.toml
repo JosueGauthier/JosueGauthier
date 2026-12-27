@@ -1,6 +1,6 @@
 welcome = "Bienvenue sur mon site !"
 intro = "Bonjour, je suis <a href=\"%s\">Josué Gauthier</a>, ingénieur R&amp;D en logiciel et électronique embarqués pour les systèmes laser et lidar à l'<a href=\"https://www.onera.fr/\">ONERA</a>. Sur ce site, vous trouverez mes projets et mes dernières réalisations, pour la plupart sur mon <a href=\"https://github.com/JosueGauthier\">Github</a>."
-contact = "Si vous avez une question ou un projet en tête, n'hésitez pas à <a class=\"contact\" href=\"\">me contacter !</a>"
+contact = "Si vous avez une question ou un projet en tête, n'hésitez pas à <a class=\"contact\" href=\"\" data-goatcounter-click=\"email-intro\" data-goatcounter-title=\"Email (homepage text)\">me contacter !</a>"
 skills = "Mes compétences"
 latestProjects = "Derniers projets"
 latestPhotos = "Dernières photos"

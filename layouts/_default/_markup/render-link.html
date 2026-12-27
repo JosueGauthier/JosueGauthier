@@ -1,0 +1,7 @@
+{{- /* Markdown links. External links get a GoatCounter click event named after the destination. */ -}}
+{{- $external := or (strings.HasPrefix .Destination "http://") (strings.HasPrefix .Destination "https://") -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} data-goatcounter-click="{{ .Destination | replaceRE `^https?://(www\.)?` "" | strings.TrimSuffix "/" }}" data-goatcounter-title="{{ .Text | plainify }} ({{ .Page.Title }})"{{ end -}}
+>{{ .Text | safeHTML }}</a>
+{{- /* no trailing newline */ -}}
