@@ -1,13 +1,7 @@
+// Dot that follows the mouse cursor. Only on large screens with a mouse.
+const trailer = document.getElementById("trailer");
 
-// Obtenir la largeur ou la hauteur de l'écran en pixels
-const screenWidth = window.innerWidth;
-const screenHeight = window.innerHeight;
-
-// Calculer la taille du rayon en fonction de la largeur ou de la hauteur de l'écran
-
-if (screenWidth > 850) {
-
-    const trailer = document.getElementById("trailer");
+if (trailer && window.innerWidth > 850 && window.matchMedia("(hover: hover)").matches) {
 
     const animateTrailer = (e, interacting) => {
         const x = e.clientX - trailer.offsetWidth - 10;
@@ -16,11 +10,9 @@ if (screenWidth > 850) {
 
         const keyframes = {
             transform: `translate(
-                  ${interacting ? x + offSetCorrection : x}px, 
-                  ${interacting ? y + offSetCorrection : y}px) 
+                  ${interacting ? x + offSetCorrection : x}px,
+                  ${interacting ? y + offSetCorrection : y}px)
                   scale(${interacting ? 5 : 1})`,
-
-
         };
 
         trailer.animate(keyframes, {
@@ -29,12 +21,8 @@ if (screenWidth > 850) {
         });
     };
 
-    window.onmousemove = (e) => {
-        const interactable = e.target.closest(".interactable"),
-            interacting = interactable !== null;
+    window.addEventListener("mousemove", (e) => {
+        const interacting = e.target.closest(".interactable") !== null;
         animateTrailer(e, interacting);
-    };
-
+    });
 }
-
-

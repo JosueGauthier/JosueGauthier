@@ -9,24 +9,12 @@
     <meta name="robots" content="all,follow">
     <meta name="googlebot" content="index,follow,snippet,archive">
 
-    <!-- Fast update Github Pages  -->
-    <meta http-equiv='cache-control' content='no-cache'>
-    <meta http-equiv='expires' content='0'>
-    <meta http-equiv='pragma' content='no-cache'>
-
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/terminal-0.7.2.min.css" | absURL }}">
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | absURL }}">
     <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | absURL }}">
     <script src="https://kit.fontawesome.com/ce77d3b797.js" crossorigin="anonymous"></script>
 
     
-    {{ `
-      <!--[if lt IE 9]>
-          <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-          <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-      <![endif]-->
-    ` | safeHTML }}
-
     {{- partial "favicon.html" . -}}
     {{ with .OutputFormats.Get "RSS" }}
       {{ printf `<link href="%s" rel="%s" type="%s" title="%s" />` .Permalink .Rel .MediaType.Type $.Site.Title | safeHTML }}
@@ -66,13 +54,12 @@
 
           <div class="header-icons-container">
           
-            <a href="" class="icon-link contact"><i class="social-icons fa-solid fa-envelope fa-lg"></i></a>
-          
-            <a href="https://github.com/JosueGauthier" class="icon-link"><i
+            <a href="" class="icon-link contact" aria-label="Email"><i class="social-icons fa-solid fa-envelope fa-lg"></i></a>
+            <a href="https://github.com/JosueGauthier" class="icon-link" aria-label="GitHub"><i
                 class="social-icons fa-brands fa-github fa-lg"></i></a>
-            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link"><i
+            <a href="https://www.linkedin.com/in/josue-gauthier/" class="icon-link" aria-label="LinkedIn"><i
                 class="social-icons fa-brands fa-linkedin fa-lg"></i></a>
-            <a href="{{ .Site.BaseURL }}about/" class="icon-link social-icons">CV</a>
+            <a href="{{ "about/" | absURL }}" class="icon-link social-icons">CV</a>
           
           
           </div>
@@ -91,14 +78,11 @@
            
     </div>
 
-    
+    <script>
+      const encEmail = "am9zdWUuZ2F1dGhpZXIuMTRAZ21haWwuY29t";
+      document.querySelectorAll(".contact").forEach(link => {
+        link.setAttribute("href", "mailto:" + atob(encEmail));
+      });
+    </script>
   </body>
-
-  <script>
-    var encEmail = "am9zdWUuZ2F1dGhpZXIuMTRAZ21haWwuY29t";
-    let contactLinks = document.querySelectorAll(".contact");
-    contactLinks.forEach(link => {
-      link.setAttribute("href", "mailto:".concat(atob(encEmail)));
-    });
-  </script>
 </html>

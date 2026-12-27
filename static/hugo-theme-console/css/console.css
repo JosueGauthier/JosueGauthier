@@ -757,3 +757,21 @@ section {
 img[alt=BorgiaLogo] {
     width: 200px;
 }
+/* Mobile header: let logo, menu and icons wrap instead of overflowing.
+   Must come after the .terminal-nav rule above. */
+@media only screen and (max-width: 850px) {
+    .terminal-nav {
+        flex-wrap: wrap;
+        height: auto;
+        row-gap: 8px;
+        padding: 10px 0;
+    }
+
+    .terminal-menu ul {
+        margin: 0;
+    }
+
+    .terminal-menu li {
+        margin-right: 14px;
+    }
+}

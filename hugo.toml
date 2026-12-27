@@ -1,4 +1,12 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://josuegauthier.github.io/JosueGauthier/'
 languageCode = 'en-us'
 title = 'josuegauthier'
 theme = "hugo-theme-console"
+
+[params]
+  description = "Josué Gauthier, R&D engineer in embedded software and electronics for laser and lidar systems: projects, photos and CV."
+  navlinks = [
+    { name = "projects/", url = "projects/" },
+    { name = "photos/", url = "photos/" },
+    { name = "about/", url = "about/" },
+  ]

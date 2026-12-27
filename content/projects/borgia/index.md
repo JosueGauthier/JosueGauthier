@@ -16,7 +16,7 @@ date = "2024-02-10"
 
 ![BorgiaLogo](borgia.png)
 
-The [Borgia App](https://github.com/JosueGauthier/borgia_flutter_app) is a software to help you manage your student association. With it, you can sell products, organize events, keep track of your stocks, etc... It will be your best ally to develop your possibilities for your student association.
+The [Borgia App](https://github.com/JosueGauthier/borgia_flutter_app) is a software to help you manage your student association. With it, you can sell products, organize events, keep track of your stocks, etc... It will be your best ally to develop your student association.
 
 
 On this project I worked on the API, Django backend, current web frontend to add features and a brand new mobile frontend made with Flutter.
@@ -24,12 +24,12 @@ On this project I worked on the API, Django backend, current web frontend to add
 
 ---
 
-The last [web frontend and backend](https://github.com/JosueGauthier/borgia-serv/tree/sibers2) is today in test phase. I have developed several features on this application such as Excel exports, the invoice manager, an API, a [Grafana visualization tool](https://github.com/JosueGauthier/grafana-borgia) with Loki and Prometheus and I fix many bugs and errors that arise over time.
+The last [web frontend and backend](https://github.com/JosueGauthier/borgia-serv/tree/sibers2) is today in test phase. I have developed several features on this application such as Excel exports, the invoice manager, an API, a [Grafana visualization tool](https://github.com/JosueGauthier/grafana-borgia) with Loki and Prometheus and I fixed many bugs and errors that arise over time.
 
 
 ---
 
-I also fully developped the [current mobile frontend project](https://github.com/JosueGauthier/borgia_flutter_app). I do this developpement with Flutter (Dart language) framework. 
+I also fully developed the [current mobile frontend project](https://github.com/JosueGauthier/borgia_flutter_app). I built it with the Flutter (Dart language) framework. 
 
 The features are : 
 
@@ -51,7 +51,7 @@ User features :
 ![Borgia stat](borgiaapp2.png)
 
 
-I you want to learn more, go to the [Github repository](https://github.com/JosueGauthier/borgia_flutter_app) of the project.
+If you want to learn more, go to the [Github repository](https://github.com/JosueGauthier/borgia_flutter_app) of the project.
 
 
 ---

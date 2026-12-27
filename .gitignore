@@ -1,0 +1,4 @@
+# Hugo build output (the site is built by the GitHub Actions workflow)
+/public/
+/resources/_gen/
+.hugo_build.lock

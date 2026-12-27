@@ -1,170 +1,66 @@
 {{ define "main" }}
 
-
-
 <div class="welcome-container">
-    <div class="welcome-image-container">
-
-
-    </div>
+    <div class="welcome-image-container"></div>
 
     <div class="welcome-text-container">
-
         <h1>Welcome to my website!</h1>
 
-        <p>Hello, I'm <a href="{{ .Site.BaseURL }}about">Josué Gauthier</a>, a software and embedded systems engineer.
-            On
-            this website,
-            you'll find my
-            projects and latest accomplishments mostly from my <a href="https://github.com/JosueGauthier">Github</a>.
+        <p>Hello, I'm <a href="{{ "about/" | absURL }}">Josué Gauthier</a>, an R&amp;D engineer in embedded software and electronics
+            for laser and lidar systems at <a href="https://www.onera.fr/en">ONERA</a>.
+            On this website, you'll find my projects and latest accomplishments, mostly from my
+            <a href="https://github.com/JosueGauthier">Github</a>.
         </p>
 
         <p>If you have any questions or a project in mind, feel free to <a class="contact" href="">contact me!</a></p>
     </div>
-
-
 </div>
 
-<h1><a href="about#skills">My Skills</a></h1>
+<h1><a href="{{ "about/#skills" | absURL }}">My Skills</a></h1>
 
 <div class="tagcloud-container">
-
     <div class="tagclouddiv orb"></div>
     <div class="tagcloudmask"></div>
     <div class="tagcloudline"></div>
-
-
-
 </div>
 
 <br />
 
-
-
-<h1><a href="projects">Latest projects</a></h1>
-
-
-<div class="image-grid">
-    {{ with .Site.GetPage "/projects" }}
-    {{ range first 3 (sort .Data.Pages "Date" "desc")}}
-    <a href="{{ .Permalink }}" title="{{ .Title }}">
-
-        <div class="img-container">
-            <div class="img-sub-container">
-                {{ $image := .Page.Resources.GetMatch .Params.image }}
-                {{ with $image }}
-                <img src="{{ $image.RelPermalink }}" alt="%s" class="img-responsive" width="{{ $image.Width }}">
-                {{end}}
-            </div>
-            <div class="img-title-container">{{ .Title }}</div>
-        </div>
-
-    </a>
-    {{ end }}
-    {{ end }}
-</div>
-
-
-<h1><a href="photos">Latest photos</a></h1>
+{{ range slice "projects" "photos" }}
+{{ with site.GetPage . }}
+<h1><a href="{{ .RelPermalink }}">Latest {{ lower .Title }}</a></h1>
 
 <div class="image-grid">
-    {{ with .Site.GetPage "/photos" }}
-    {{ range first 3 (sort .Data.Pages "Date" "desc")}}
-    <a href="{{ .Permalink }}" title="{{ .Title }}">
-
-        <div class="img-container">
-            <div class="img-sub-container">
-                {{ $image := .Page.Resources.GetMatch .Params.image }}
-                {{ with $image }}
-                <img src="{{ $image.RelPermalink }}" alt="%s" class="img-responsive" width="{{ $image.Width }}">
-                {{end}}
-            </div>
-            <div class="img-title-container">{{ .Title }}</div>
-        </div>
-
-    </a>
-    {{ end }}
+    {{ range first 3 (sort .Pages "Date" "desc") }}
+        {{ if .Params.image }}{{ partial "image-card.html" . }}{{ end }}
     {{ end }}
 </div>
+{{ end }}
+{{ end }}
 
-
-
-
-<script type="module" src="{{ .Site.BaseURL }}js/TagCloudImage.js"></script>
 <script type="module">
-
-    import TagCloud from '{{ .Site.BaseURL }}js/TagCloudImage.js';
+    import TagCloud from '{{ "js/TagCloudImage.js" | absURL }}';
 
     const myTags = [
-        'JavaScript', 'CSS', 'HTML',
-        'C', 'C++', 'Vue.js',
-        'Python', 'Git',
-        'Django', 'Flutter', 'PostgreSQL', "Linux", "STM32", "FPGA", "Hardware"
+        'Python', 'C', 'C++', 'CUDA',
+        'Verilog', 'VHDL', 'FPGA', 'Zynq',
+        'Yocto', 'Linux', 'STM32', 'PCB',
+        'Lidar', 'Git', 'Django', 'Flutter'
     ];
 
-    // Obtenir la largeur ou la hauteur de l'écran en pixels
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
+    // Smaller sphere on narrow screens
+    const radius = window.innerWidth < 850 ? window.innerWidth * 0.23 : 260;
 
-    // Calculer la taille du rayon en fonction de la largeur ou de la hauteur de l'écran
-
-    if (screenWidth < 850) {
-        var my_radius = screenWidth * 0.23;
-    } else {
-        var my_radius = 260;
-    }
-
-
-
-    console.log(my_radius);
-
-    var tagCloud = TagCloud('.tagclouddiv', myTags, {
-
-        // radius in px
-        radius: my_radius,
-
-        // animation speed
-        // slow, normal, fast
-        maxSpeed: 'fast',
+    TagCloud('.tagclouddiv', myTags, {
+        radius,              // px
+        maxSpeed: 'fast',    // slow, normal, fast
         initSpeed: 'fast',
-
-        // 0 = top
-        // 90 = left
-        // 135 = right-bottom
-        direction: 135,
-
-        // interact with cursor move on mouse out
-        keep: true
-
+        direction: 135,      // 0 = top, 90 = left, 135 = right-bottom
+        keep: true           // keep rolling with the cursor after mouse out
     });
-
-    //To change the color of text randomly
-    // var colors = ['#34A853', '#FBBC05', '#4285F4', '#7FBC00', 'FFBA01', '01A6F0'];
-    // var random_color = colors[Math.floor(Math.random() * colors.length)];
-    // document.querySelector('.content').style.color = random_color;
 </script>
 
-
 <div class="trailer" id="trailer"></div>
-
-
-
-<script src="{{ .Site.BaseURL }}js/MouseTrailer.js"></script>
-
-
-
-
-
-<!-- ABOUT
-SKILLS
-PRESENTATIONS
-CREATIONS
-OPEN SOURCE
-EXPERIENCE
-EDUCATION
-BLOG
-CONTACT
- -->
-
+<script src="{{ "js/MouseTrailer.js" | absURL }}"></script>
 
 {{ end }}

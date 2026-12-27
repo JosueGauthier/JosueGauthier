@@ -142,9 +142,9 @@ class TagCloud {
     }
 
     _requestInterval(fn, delay) {
-        const requestAnimFrame = ((() => window.requestAnimationFrame) || ((callback, element) => {
-            window.setTimeout(callback, 1000 / 60);
-        }))();
+        const requestAnimFrame = window.requestAnimationFrame
+            ? window.requestAnimationFrame.bind(window)
+            : (callback) => window.setTimeout(callback, 1000 / 60);
         let start = new Date().getTime();
         const handle = {};
         function loop() {
@@ -172,8 +172,8 @@ class TagCloud {
         self.mouseX = self.mouseX0; // current distance between the mouse and rolling center x axis
         self.mouseY = self.mouseY0; // current distance between the mouse and rolling center y axis
 
-        const isTouchDevice = window.matchMedia('(hover: hover)');
-        if (!isTouchDevice || isTouchDevice.matches) {
+        const canHover = window.matchMedia('(hover: hover)');
+        if (!canHover || canHover.matches) {
             // mouseover
             TagCloud._on(self.$el, 'mouseover', () => { self.active = true; });
             // mouseout
@@ -293,7 +293,10 @@ class TagCloud {
     // destroy
     destroy() {
         const self = this;
-        self.interval = null;
+        if (self.interval) {
+            (window.cancelAnimationFrame || window.clearTimeout)(self.interval.value);
+            self.interval = null;
+        }
         // clear in TagCloud.list
         const index = TagCloud.list.findIndex(e => e.el === self.$el);
         if (index !== -1) TagCloud.list.splice(index, 1);
