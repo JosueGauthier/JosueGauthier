@@ -5,6 +5,10 @@ theme = "hugo-theme-console"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
+[params]
+  # GoatCounter site code: https://<code>.goatcounter.com
+  goatcounter = "josuegauthier"
+
 [languages.en]
   languageCode = "en-us"
   languageName = "English"
